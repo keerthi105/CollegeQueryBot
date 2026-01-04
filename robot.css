@@ -1,0 +1,185 @@
+body {
+  margin: 0;
+  padding: 0;
+
+  /* Background image */
+  background-image: url("bg.jpg");
+  background-size: cover;        /* Full screen */
+  background-position: center;   /* Center image */
+  background-repeat: no-repeat;
+  background-attachment: fixed;  /* Nice effect */
+
+  font-family: Arial, sans-serif;
+}
+
+.title {
+  text-align: center;
+  color: white;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 15px;
+  margin: 0;
+}
+
+
+/* === ROBOT CONTAINER === */
+.robot-launcher {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 125px;
+  height: 160px;
+  cursor: pointer;
+  z-index: 9999;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* === ROBOT HEAD === */
+.robot-head {
+  width: 120px;
+  height: 95px;
+  background: #f2f2f2;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Ears */
+.robot-head::before,
+.robot-head::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 40px;
+  background: #e0e0e0;
+  top: 28px;
+  border-radius: 12px;
+}
+
+.robot-head::before { left: -18px; }
+.robot-head::after { right: -18px; }
+
+/* === FACE SCREEN === */
+.robot-face {
+  width: 85px;
+  height: 55px;
+  background: radial-gradient(circle, #0ff, #012a3a);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === EYES === */
+.robot-eyes {
+  display: flex;
+}
+
+.eye {
+  width: 10px;
+  height: 10px;
+  background: cyan;
+  border-radius: 50%;
+  margin: 0 8px;
+  animation: blink 4s infinite;
+}
+
+@keyframes blink {
+  0%, 90% { transform: scaleY(1); }
+  91%, 100% { transform: scaleY(0.1); }
+}
+
+/* === MOUTH === */
+.robot-mouth {
+  width: 22px;
+  height: 6px;
+  background: cyan;
+  border-radius: 5px;
+  margin: auto;
+  margin-top: 6px;
+}
+
+/* === BODY === */
+.robot-body {
+  width: 80px;
+  height: 60px;
+  background: #e6e6e6;
+  margin: auto;
+  margin-top: 6px;
+  border-radius: 25px;
+}
+
+/* === CHAT WINDOW === */
+.chatbot-window {
+  position: fixed;
+  bottom: 190px;
+  right: 20px;
+  width: 320px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 0 20px gray;
+  display: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+/* Header */
+.chat-header {
+  background: #0a6cff;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.chat-body {
+  padding: 10px;
+}
+
+.bot-msg {
+  background: #f1f1f1;
+  padding: 8px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.chat-body button {
+  padding: 6px 10px;
+  margin: 4px;
+  background: #0a6cff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* === ROBOT GLASS CONTAINER === */
+.robot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 170px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(15px);
+  border-radius: 35px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.robot-container,
+.robot-launcher,
+.chatbot-window {
+  z-index: 99999 !important;
+  position: fixed !important;
+}
